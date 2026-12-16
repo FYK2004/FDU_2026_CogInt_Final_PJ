@@ -1,7 +1,12 @@
 """Generate current numeric report from forecast.json, avoiding stale claims."""
 import csv
 import json
+import math
 from project_config import ROOT, PROC
+
+
+def short_date(iso_date: str) -> str:
+    return iso_date[5:].replace("-", "/")
 
 
 def main():
@@ -12,10 +17,44 @@ def main():
         comparison = list(csv.DictReader(fh))
     with (PROC/"bucket_implied.csv").open(encoding="utf-8") as fh:
         buckets = list(csv.DictReader(fh))
+    replay_dir = ROOT/"data/replay/2026-11-10"
+    replay_fc = json.loads((replay_dir/"forecast.json").read_text(encoding="utf-8"))
+    replay_variants = json.loads((replay_dir/"replay_variants.json").read_text(encoding="utf-8"))
+    replay_checks = json.loads((replay_dir/"checks.json").read_text(encoding="utf-8"))
+    outcome_record = json.loads((ROOT/"data/updates/2026-11-19.json").read_text(encoding="utf-8"))
+    outcome, evaluation = outcome_record["outcome"], outcome_record["evaluation"]
     compare_text = "\n".join(f"| {r['deadline']} | {float(r['market_prob']):.2%} | {float(r['model_prob']):.2%} | {r['role']} |" for r in comparison if r["closed"] == "False")
     bucket_text = "\n".join(f"| {r['bucket']} | {float(r['market_prob']):.2%} | {float(r['model_prob']):.2%} |" for r in buckets)
     a = fc["scenarios"]["A_conditional_after_thanksgiving"]
     params = model["calibrated_params"]
+    rv = {v["id"]: v for v in replay_variants["variants"]}
+    replay_final = replay_fc["final"]
+    replay_model = replay_fc["evidence_model"]
+    replay_market = replay_fc["market"]
+    replay_v0_p = rv["V0"]["metrics"]["p_by_target_2026_12_15"]
+    replay_v4_p = rv["V4"]["metrics"]["p_by_target_2026_12_15"]
+    replay_table_rows = []
+    prev_target = prev_actual = None
+    for v in replay_variants["variants"]:
+        m = v["metrics"]
+        p_target = m["p_by_target_2026_12_15"]
+        p_actual = m["p_by_2026_11_19"]
+        d_target = "—" if prev_target is None else f"{(p_target - prev_target) * 100:+.2f}"
+        d_actual = "—" if prev_actual is None else f"{(p_actual - prev_actual) * 100:+.2f}"
+        replay_table_rows.append(
+            f"| {v['id']} {v['label']} | {p_target:.2%} | {d_target} | "
+            f"{p_actual:.2%} | {d_actual} | "
+            f"{short_date(m['conditional_median_listing_date'])} |"
+        )
+        prev_target, prev_actual = p_target, p_actual
+    replay_table_text = "\n".join(replay_table_rows)
+    replay_v2_on19 = rv["V2"]["metrics"]["p_on_2026_11_19"]
+    replay_v3_on19 = rv["V3"]["metrics"]["p_on_2026_11_19"]
+    replay_v4 = rv["V4"]["metrics"]
+    replay_final_brier = (1 - replay_final["p_final"]) ** 2
+    replay_final_logloss = -math.log(replay_final["p_final"])
+    replay_evidence_brier = (1 - replay_model["p_by_target"]) ** 2
+    replay_evidence_logloss = -math.log(replay_model["p_by_target"])
     evidence_note = ("10月14日证据核对：投资人说明会已举行；报道的Q3营收为168亿美元、环比约45%，\n"
                      "并称调整后盈利。详情与来源权限见 docs/2026-10-14补录.md 及 data/updates/2026-10-14.json。") if fc.get("evidence_update") else "本信息日未记录经核实的新增说明会或财务证据。"
     report = f'''# 第XX小组 项目期末报告
@@ -128,7 +167,84 @@ slip_share={params['slip_share']:.2f}、stall_prob={params['stall_prob']:.2f}。
 不保证等于客观概率。年末窗口没有被硬设为零。本次敏感性范围只覆盖指定参数组合，
 无法概括所有模型风险。事件结算后可计算Brier分数与对数损失；单个事件不足以验证概率校准。
 
-## 六 小组分工与AI使用说明
+## 六 结果验证与挂牌前离线回放
+
+### 6.1 实际结果与主预测的事后评分
+
+实际结果为 **Yes**：Anthropic于2026年11月18日以每股{outcome['ipo_price_usd']}美元定价，
+募资约{outcome['raised_usd_billion']}亿美元；11月19日挂牌并开放交易，首日收涨约
+{outcome['first_day_close_change_pct']}%。按Yes计算 Brier=(p-1)²、LogLoss=-ln(p)，
+10月14日主预测的事后评分如下。该评分只用于结果检验，不用于回改模型参数或意见池权重。
+
+| 预测来源 | P(Yes) | Brier | LogLoss |
+|---|---:|---:|---:|
+| 市场历史价格 | {evaluation['market_p']:.2%} | {evaluation['market_brier']:.4f} | {evaluation['market_log_loss']:.4f} |
+| 未校准证据模型 | {evaluation['evidence_p']:.2%} | {evaluation['evidence_brier']:.4f} | {evaluation['evidence_log_loss']:.4f} |
+| 最终意见池 | {evaluation['final_p']:.2%} | {evaluation['final_brier']:.4f} | {evaluation['final_log_loss']:.4f} |
+
+### 6.2 离线回放定位与信息隔离
+
+为回答“挂牌前的新证据把预测推进了多少”，本项目补充了一次 **2026年11月10日美东日终**
+的挂牌前离线回放。排他截止为 {replay_fc['information_cutoff_utc_exclusive']}。
+它只使用当日及此前的证据：10月26日多家媒体报道公开递交S-1；10月27日时间预期、
+11月9日推进报道与11月10日官方启动路演；11月10日CNBC报道每股70–78美元定价区间
+及11月19日目标挂牌日，另有估值报道与11月19日或20日挂牌的时间预期。
+上述来源仅核对RSS标题与日期，未打开全文。
+
+11月15日超额认购、11月17日定价上探、11月18日最终定价、11月19日挂牌及首日表现
+均被排除。回放脚本不读取结果记录，不修改 `data/processed/forecast.json`；
+主预测仍是10月14日信息集的预测。回放属于**事后进行的判前信息快照分析**，
+不是当时实时发布的预测。两个日期均使用40万条路径与固定种子{replay_fc['provenance']['seed']}。
+
+### 6.3 证据驱动的版本化更新
+
+| 版本 | 判前新增证据（累计） | 参数变化 |
+|---|---|---|
+| V0 基线 | 10月14日信息集 | 默认参数 |
+| V1 公开S-1 | 10月26日NPR、Axios、PBS报道公开递交S-1 | stall_prob 0.12→0.09 |
+| V2 路演启动 | 10月27日时间预期、11月9日推进、11月10日官方启动路演 | investor_day=11/10；gap=(0,0,1)；stall_prob=0.09 |
+| V3 定价区间/目标日 | 11月10日定价区间70–78美元、估值报道、目标挂牌11月19–20日 | roadshow=(7,8,10)；listing_lag=(1,1,2)；slip_share=0.10；slip=(3,7,14) |
+| V4 完成信心 | 无新增独立事件；将同日证据进一步反映为完成信心 | stall_prob 0.09→0.05（其余同V3） |
+
+参数是研究者把判前证据映射为流程假设的结构化编码，不是由历史IPO样本估计的似然比。
+V4保留10%延期右尾，没有为命中实际挂牌日而反向调参。
+
+### 6.4 回放结果与证据贡献
+
+| 版本与新增证据 | P(≤12/15) | Δ(百分点) | P(≤11/19) | Δ(百分点) | 条件中位日 |
+|---|---:|---:|---:|---:|---|
+{replay_table_text}
+
+顺序分解显示：公开S-1主要把截止日前完成概率提高
+{(rv['V1']['metrics']['p_by_target_2026_12_15']-replay_v0_p)*100:+.2f}个百分点，
+对挂牌时点影响很小；正式启动路演把条件中位日由{short_date(rv['V1']['metrics']['conditional_median_listing_date'])}
+前移至{short_date(rv['V2']['metrics']['conditional_median_listing_date'])}；定价区间与目标挂牌日
+虽然几乎不再抬高已接近上限的12月15日概率，却使P(11月19日单日挂牌)由
+{replay_v2_on19:.2%}升至{replay_v3_on19:.2%}，把概率质量集中到11月19–20日。
+V4的P(11月19日或20日挂牌)为{replay_v4['p_on_2026_11_19_or_11_20']:.2%}，
+条件分位为P25={short_date(replay_v4['conditional_quantiles']['p25'])}、
+P50={short_date(replay_v4['conditional_quantiles']['p50'])}、
+P75={short_date(replay_v4['conditional_quantiles']['p75'])}；实际挂牌日11月19日落在该两日质量中心内。
+
+11月10日市场P(≤12/15)为{replay_market['yes_price_pava']:.3%}（原始价
+{replay_market['raw_yes_price']:.1%}，因12月15日与31日轻微倒挂，分析采用等权PAVA），
+线性插值中位日为{short_date(replay_market['implied_linear_quantiles']['p50'])}。
+回放V4证据模型为{replay_model['p_by_target']:.2%}，与市场按相同0.35权重做log-odds意见池后为
+**{replay_final['p_final']:.2%}（Yes）**，相对市场{replay_final['edge_vs_market_pp']:+.2f}个百分点。
+若按实际Yes做事后说明性评分，意见池Brier={replay_final_brier:.6f}、
+LogLoss={replay_final_logloss:.4f}；证据模型为Brier={replay_evidence_brier:.6f}、
+LogLoss={replay_evidence_logloss:.4f}。它们仅用于解释，不与10月14日主评分混为同一时点。
+
+### 6.5 解释边界
+
+V0–V4是固定顺序的累计消融/顺序分解，贡献依赖版本顺序，不是Shapley值或因果效应。
+媒体报道、定价区间与目标日期都不是挂牌完成的保证。单一事件只能说明方向与概率质量，
+不能验证校准性；回放的意义在于把“新增了什么证据、改动了哪个机制、结果如何变化”
+透明地串联起来，而不是声称事先精确命中11月19日。
+回放产物与审计校验见 `data/replay/2026-11-10/` 和 `data/updates/2026-11-19.json`；
+`checks.json` 中{len(replay_checks['checks'])}项完整性检查全部通过，主预测SHA256保持不变。
+
+## 七 小组分工与AI使用说明
 
 成员姓名与组号待小组填入；建议分工为数据与证据、模型与检验、报告与图表、展示与交付。
 本次使用Codex辅助代码审查、修复、历史资料检索、回归测试和说明整理。原始课程要求及
@@ -140,6 +256,7 @@ slip_share={params['slip_share']:.2f}、stall_prob={params['stall_prob']:.2f}。
 Polymarket官方v2接口：https://data-api.polymarket.com/v2/openapi.json。
 交易日历：https://www.nasdaqtrader.com/Trader.aspx?id=Calendar。
 新闻来源、发布时间和核实级别：data/updates/2026-10-14.json。
+回放来源与结果记录：data/replay/2026-11-10/sources.json、data/updates/2026-11-19.json。
 
 ![项目流程](figures/fig0_pipeline.png)
 ![市场期限结构](figures/fig1_term_structure.png)
@@ -148,6 +265,8 @@ Polymarket官方v2接口：https://data-api.polymarket.com/v2/openapi.json。
 ![概率分桶](figures/fig4_buckets.png)
 ![挂牌日期分布](figures/fig5_listing_distribution.png)
 ![参数敏感性](figures/fig6_sensitivity.png)
+![图7 挂牌日累计概率：10/14主预测、11/10离线回放与实际情况](figures/fig7_prediction_vs_actual.png)
+![图8 新增证据的累计顺序贡献](figures/fig8_evidence_contribution.png)
 '''
     (ROOT/"docs/项目报告.md").write_text(report, encoding="utf-8")
     print("Wrote docs/项目报告.md")

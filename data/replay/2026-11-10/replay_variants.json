@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-10",
+  "information_cutoff_utc_exclusive": "2026-11-11T05:00:00+00:00",
+  "status": "retrospective_offline_replay_not_live_forecast",
+  "target_question": "Anthropic是否在2026-12-15美东时间23:59前挂牌并开放交易？",
+  "target_date": "2026-12-15",
+  "seed": 20261007,
+  "n_paths": 400000,
+  "model_weight": 0.35,
+  "reported_target_dates": [
+    "2026-11-19",
+    "2026-11-20"
+  ],
+  "reported_target_dates_note": "11/19 与 11/20 是 11/10 判前报道中的目标挂牌日，不是结果输入。",
+  "market": {
+    "p_by_target_pava": 0.97575,
+    "p_by_target_raw": 0.976,
+    "market_implied_linear_quantiles": {
+      "p25": "2026-11-19",
+      "p50": "2026-11-23",
+      "p75": "2026-11-27"
+    },
+    "pava_note": "12/15 与 12/31 原始报价轻微倒挂；分析采用等权 PAVA，原始价格保留在表中。"
+  },
+  "variants": [
+    {
+      "id": "V0",
+      "label": "10/14 主预测基线",
+      "evidence_added": "无（10/14 信息集）",
+      "parameter_change": "Params() 默认参数",
+      "added_source_ids": [],
+      "cumulative_source_ids": [],
+      "params": {
+        "investor_day": "2026-10-14",
+        "thanksgiving": "2026-11-26",
+        "gap": [
+          26.0,
+          26.0,
+          55.0
+        ],
+        "roadshow": [
+          8.0,
+          12.0,
+          18.0
+        ],
+        "listing_lag": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "slip_share": 0.0,
+        "slip": [
+          14.0,
+          28.0,
+          45.0
+        ],
+        "stall_prob": 0.12,
+        "horizon": "2027-06-30",
+        "label": "baseline"
+      },
+      "metrics": {
+        "p_by_target_2026_12_15": 0.81997,
+        "p_by_2026_11_19": 0.00107,
+        "p_by_2026_11_20": 0.00466,
+        "p_on_2026_11_19": 0.0009375,
+        "p_on_2026_11_20": 0.00359,
+        "p_on_2026_11_19_or_11_20": 0.0045275,
+        "p_stall": 0.1196775,
+        "conditional_median_listing_date": "2026-12-02",
+        "conditional_quantiles": {
+          "p25": "2026-11-30",
+          "p50": "2026-12-02",
+          "p75": "2026-12-08"
+        },
+        "monte_carlo_standard_error_target": 0.0006074932079867232,
+        "probability_mass_partition": [
+          0.0,
+          0.3565275,
+          0.4634425,
+          0.0603525,
+          0.1196775
+        ]
+      }
+    },
+    {
+      "id": "V1",
+      "label": "公开 S-1",
+      "evidence_added": "10/26 NPR、Axios、PBS：公开递交 S-1",
+      "parameter_change": "stall_prob 0.12 → 0.09",
+      "added_source_ids": [
+        "npr_s1_filing_20261026",
+        "axios_s1_filing_20261026",
+        "pbs_s1_filing_20261026"
+      ],
+      "cumulative_source_ids": [
+        "npr_s1_filing_20261026",
+        "axios_s1_filing_20261026",
+        "pbs_s1_filing_20261026"
+      ],
+      "params": {
+        "investor_day": "2026-10-14",
+        "thanksgiving": "2026-11-26",
+        "gap": [
+          26.0,
+          26.0,
+          55.0
+        ],
+        "roadshow": [
+          8.0,
+          12.0,
+          18.0
+        ],
+        "listing_lag": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "slip_share": 0.0,
+        "slip": [
+          14.0,
+          28.0,
+          45.0
+        ],
+        "stall_prob": 0.09,
+        "horizon": "2027-06-30",
+        "label": "V1_public_s1"
+      },
+      "metrics": {
+        "p_by_target_2026_12_15": 0.84747,
+        "p_by_2026_11_19": 0.001085,
+        "p_by_2026_11_20": 0.004805,
+        "p_on_2026_11_19": 0.0009525,
+        "p_on_2026_11_20": 0.00372,
+        "p_on_2026_11_19_or_11_20": 0.0046725,
+        "p_stall": 0.090015,
+        "conditional_median_listing_date": "2026-12-02",
+        "conditional_quantiles": {
+          "p25": "2026-11-30",
+          "p50": "2026-12-02",
+          "p75": "2026-12-08"
+        },
+        "monte_carlo_standard_error_target": 0.0005684729525228092,
+        "probability_mass_partition": [
+          0.0,
+          0.3684225,
+          0.4790475,
+          0.062515,
+          0.090015
+        ]
+      }
+    },
+    {
+      "id": "V2",
+      "label": "路演正式启动",
+      "evidence_added": "10/27 时间预期、11/9 推进报道、11/10 官方启动路演",
+      "parameter_change": "investor_day=11/10；gap=(0,0,1)；stall_prob=0.09",
+      "added_source_ids": [
+        "yahoo_timing_20261027",
+        "wsj_push_ahead_20261109",
+        "anthropic_roadshow_20261110"
+      ],
+      "cumulative_source_ids": [
+        "npr_s1_filing_20261026",
+        "axios_s1_filing_20261026",
+        "pbs_s1_filing_20261026",
+        "yahoo_timing_20261027",
+        "wsj_push_ahead_20261109",
+        "anthropic_roadshow_20261110"
+      ],
+      "params": {
+        "investor_day": "2026-11-10",
+        "thanksgiving": "2026-11-26",
+        "gap": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "roadshow": [
+          8.0,
+          12.0,
+          18.0
+        ],
+        "listing_lag": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "slip_share": 0.0,
+        "slip": [
+          14.0,
+          28.0,
+          45.0
+        ],
+        "stall_prob": 0.09,
+        "horizon": "2027-06-30",
+        "label": "V2_roadshow_launch"
+      },
+      "metrics": {
+        "p_by_target_2026_12_15": 0.909985,
+        "p_by_2026_11_19": 0.0018725,
+        "p_by_2026_11_20": 0.01933,
+        "p_on_2026_11_19": 0.0018725,
+        "p_on_2026_11_20": 0.0174575,
+        "p_on_2026_11_19_or_11_20": 0.01933,
+        "p_stall": 0.090015,
+        "conditional_median_listing_date": "2026-11-24",
+        "conditional_quantiles": {
+          "p25": "2026-11-23",
+          "p50": "2026-11-24",
+          "p75": "2026-11-27"
+        },
+        "monte_carlo_standard_error_target": 0.0004525270703919268,
+        "probability_mass_partition": [
+          0.0,
+          0.908775,
+          0.00121,
+          0.0,
+          0.090015
+        ]
+      }
+    },
+    {
+      "id": "V3",
+      "label": "定价区间与目标挂牌日",
+      "evidence_added": "11/10 定价区间 $70–$78、估值报道及目标挂牌日 11/19–11/20",
+      "parameter_change": "roadshow=(7,8,10)；listing_lag=(1,1,2)；slip_share=0.10；slip=(3,7,14)；stall_prob=0.09",
+      "added_source_ids": [
+        "cnbc_price_range_20261110",
+        "wsj_valuation_20261110",
+        "nyt_valuation_20261110",
+        "yahoo_debut_window_20261110"
+      ],
+      "cumulative_source_ids": [
+        "npr_s1_filing_20261026",
+        "axios_s1_filing_20261026",
+        "pbs_s1_filing_20261026",
+        "yahoo_timing_20261027",
+        "wsj_push_ahead_20261109",
+        "anthropic_roadshow_20261110",
+        "cnbc_price_range_20261110",
+        "wsj_valuation_20261110",
+        "nyt_valuation_20261110",
+        "yahoo_debut_window_20261110"
+      ],
+      "params": {
+        "investor_day": "2026-11-10",
+        "thanksgiving": "2026-11-26",
+        "gap": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "roadshow": [
+          7.0,
+          8.0,
+          10.0
+        ],
+        "listing_lag": [
+          1.0,
+          1.0,
+          2.0
+        ],
+        "slip_share": 0.1,
+        "slip": [
+          3.0,
+          7.0,
+          14.0
+        ],
+        "stall_prob": 0.09,
+        "horizon": "2027-06-30",
+        "label": "V3_price_range_target_date"
+      },
+      "metrics": {
+        "p_by_target_2026_12_15": 0.909985,
+        "p_by_2026_11_19": 0.31346,
+        "p_by_2026_11_20": 0.637475,
+        "p_on_2026_11_19": 0.2753725,
+        "p_on_2026_11_20": 0.324015,
+        "p_on_2026_11_19_or_11_20": 0.5993875,
+        "p_stall": 0.090015,
+        "conditional_median_listing_date": "2026-11-20",
+        "conditional_quantiles": {
+          "p25": "2026-11-19",
+          "p50": "2026-11-20",
+          "p75": "2026-11-23"
+        },
+        "monte_carlo_standard_error_target": 0.0004525270703919268,
+        "probability_mass_partition": [
+          0.0,
+          0.89572,
+          0.014265,
+          0.0,
+          0.090015
+        ]
+      }
+    },
+    {
+      "id": "V4",
+      "label": "形成完成信心",
+      "evidence_added": "无新增独立事件；将 V2–V3 同日证据反映为完成信心",
+      "parameter_change": "stall_prob 0.09 → 0.05（其余同 V3）",
+      "added_source_ids": [],
+      "cumulative_source_ids": [
+        "npr_s1_filing_20261026",
+        "axios_s1_filing_20261026",
+        "pbs_s1_filing_20261026",
+        "yahoo_timing_20261027",
+        "wsj_push_ahead_20261109",
+        "anthropic_roadshow_20261110",
+        "cnbc_price_range_20261110",
+        "wsj_valuation_20261110",
+        "nyt_valuation_20261110",
+        "yahoo_debut_window_20261110"
+      ],
+      "params": {
+        "investor_day": "2026-11-10",
+        "thanksgiving": "2026-11-26",
+        "gap": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "roadshow": [
+          7.0,
+          8.0,
+          10.0
+        ],
+        "listing_lag": [
+          1.0,
+          1.0,
+          2.0
+        ],
+        "slip_share": 0.1,
+        "slip": [
+          3.0,
+          7.0,
+          14.0
+        ],
+        "stall_prob": 0.05,
+        "horizon": "2027-06-30",
+        "label": "V4_completion_confidence"
+      },
+      "metrics": {
+        "p_by_target_2026_12_15": 0.9503575,
+        "p_by_2026_11_19": 0.327345,
+        "p_by_2026_11_20": 0.665745,
+        "p_on_2026_11_19": 0.28752,
+        "p_on_2026_11_20": 0.3384,
+        "p_on_2026_11_19_or_11_20": 0.62592,
+        "p_stall": 0.0496425,
+        "conditional_median_listing_date": "2026-11-20",
+        "conditional_quantiles": {
+          "p25": "2026-11-19",
+          "p50": "2026-11-20",
+          "p75": "2026-11-23"
+        },
+        "monte_carlo_standard_error_target": 0.0003434316605736505,
+        "probability_mass_partition": [
+          0.0,
+          0.9354925,
+          0.014865,
+          0.0,
+          0.0496425
+        ]
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "step": "V0→V1",
+      "evidence": "10/26 公开 S-1",
+      "p_by_2026_12_15_before": 0.81997,
+      "p_by_2026_12_15_after": 0.84747,
+      "delta_p_by_2026_12_15_pp": 2.749999999999997,
+      "p_by_2026_11_19_before": 0.00107,
+      "p_by_2026_11_19_after": 0.001085,
+      "delta_p_by_2026_11_19_pp": 0.001500000000000004,
+      "p_on_2026_11_19_before": 0.0009375,
+      "p_on_2026_11_19_after": 0.0009525,
+      "delta_p_on_2026_11_19_pp": 0.001500000000000004,
+      "delta_p_on_2026_11_19_or_11_20_pp": 0.01449999999999993,
+      "median_before": "2026-12-02",
+      "median_after": "2026-12-02",
+      "median_shift_days": 0
+    },
+    {
+      "step": "V1→V2",
+      "evidence": "10/27 时间预期 + 11/9 推进 + 11/10 官方路演启动",
+      "p_by_2026_12_15_before": 0.84747,
+      "p_by_2026_12_15_after": 0.909985,
+      "delta_p_by_2026_12_15_pp": 6.25150000000001,
+      "p_by_2026_11_19_before": 0.001085,
+      "p_by_2026_11_19_after": 0.0018725,
+      "delta_p_by_2026_11_19_pp": 0.07875,
+      "p_on_2026_11_19_before": 0.0009525,
+      "p_on_2026_11_19_after": 0.0018725,
+      "delta_p_on_2026_11_19_pp": 0.092,
+      "delta_p_on_2026_11_19_or_11_20_pp": 1.46575,
+      "median_before": "2026-12-02",
+      "median_after": "2026-11-24",
+      "median_shift_days": -8
+    },
+    {
+      "step": "V2→V3",
+      "evidence": "11/10 定价区间与目标挂牌日 11/19–11/20",
+      "p_by_2026_12_15_before": 0.909985,
+      "p_by_2026_12_15_after": 0.909985,
+      "delta_p_by_2026_12_15_pp": 0.0,
+      "p_by_2026_11_19_before": 0.0018725,
+      "p_by_2026_11_19_after": 0.31346,
+      "delta_p_by_2026_11_19_pp": 31.15875,
+      "p_on_2026_11_19_before": 0.0018725,
+      "p_on_2026_11_19_after": 0.2753725,
+      "delta_p_on_2026_11_19_pp": 27.35,
+      "delta_p_on_2026_11_19_or_11_20_pp": 58.00575,
+      "median_before": "2026-11-24",
+      "median_after": "2026-11-20",
+      "median_shift_days": -4
+    },
+    {
+      "step": "V3→V4",
+      "evidence": "同日证据形成的完成信心（无新增独立事件）",
+      "p_by_2026_12_15_before": 0.909985,
+      "p_by_2026_12_15_after": 0.9503575,
+      "delta_p_by_2026_12_15_pp": 4.037249999999992,
+      "p_by_2026_11_19_before": 0.31346,
+      "p_by_2026_11_19_after": 0.327345,
+      "delta_p_by_2026_11_19_pp": 1.388499999999998,
+      "p_on_2026_11_19_before": 0.2753725,
+      "p_on_2026_11_19_after": 0.28752,
+      "delta_p_on_2026_11_19_pp": 1.2147499999999978,
+      "delta_p_on_2026_11_19_or_11_20_pp": 2.653250000000007,
+      "median_before": "2026-11-20",
+      "median_after": "2026-11-20",
+      "median_shift_days": 0
+    }
+  ],
+  "final": {
+    "method": "heuristic_logodds_pool_same_as_main_forecast",
+    "model_weight": 0.35,
+    "evidence_p_v4": 0.9503575,
+    "market_p_pava": 0.97575,
+    "p_final": 0.9687749047013577,
+    "edge_vs_market_pp": -0.6975095298642264,
+    "call": "Yes",
+    "independence_assumed": false
+  },
+  "methodology_note": "V0–V4 是固定顺序的累计消融/顺序分解，不是 Shapley 值，也不是因果效应估计；参数变化是证据驱动的主观结构化假设，未拟合实际挂牌日。",
+  "limitations": [
+    "这是事后进行的离线回放；虽然只使用 11/10 判前证据，但不是当时实时发布的预测。",
+    "媒体目标日期、定价区间与报道不等于挂牌完成；模型保留失败和延期分支。",
+    "新增参数是研究者对证据的结构化编码，没有用历史 IPO 样本估计似然比。",
+    "未为命中实际挂牌日反向调参；单一事件也不能验证概率校准性。"
+  ]
+}

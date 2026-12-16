@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-11-10",
+  "cutoff_utc_exclusive": "2026-11-11T05:00:00+00:00",
+  "retrieved_utc": "2026-12-16T09:44:46.199004+00:00",
+  "endpoint": "https://data-api.polymarket.com/v2/prices-history",
+  "bucket_seconds": 3600,
+  "price_kind": "historical price bucket, not bid/ask midpoint",
+  "request_start_epoch_seconds": 1793682000,
+  "request_end_epoch_seconds": 1794373200,
+  "historical_liquidity_available": false,
+  "skipped_expired_strikes": [
+    {
+      "slug": "june-30-2026",
+      "deadline": "2026-06-30",
+      "reason": "expired_before_information_day"
+    },
+    {
+      "slug": "july-31-2026",
+      "deadline": "2026-07-31",
+      "reason": "expired_before_information_day"
+    },
+    {
+      "slug": "september-15-2026",
+      "deadline": "2026-09-15",
+      "reason": "expired_before_information_day"
+    },
+    {
+      "slug": "september-30-2026",
+      "deadline": "2026-09-30",
+      "reason": "expired_before_information_day"
+    },
+    {
+      "slug": "october-15-2026",
+      "deadline": "2026-10-15",
+      "reason": "expired_before_information_day"
+    },
+    {
+      "slug": "october-31-2026",
+      "deadline": "2026-10-31",
+      "reason": "expired_before_information_day"
+    }
+  ]
+}

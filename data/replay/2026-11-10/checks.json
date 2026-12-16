@@ -1,0 +1,43 @@
+{
+  "all_checks_passed": true,
+  "as_of": "2026-11-10",
+  "information_cutoff_utc_exclusive": "2026-11-11T05:00:00+00:00",
+  "checks": [
+    {
+      "id": "snapshot_quotes_strictly_before_cutoff",
+      "passed": true,
+      "quote_utc_values": [
+        "2026-11-11T04:00:00+00:00"
+      ]
+    },
+    {
+      "id": "sources_not_after_information_date",
+      "passed": true,
+      "source_count": 10,
+      "max_published_date": "2026-11-10"
+    },
+    {
+      "id": "pava_monotone_and_bounded",
+      "passed": true,
+      "raw_target_price": 0.976,
+      "pava_target_price": 0.97575
+    },
+    {
+      "id": "variant_probability_mass_conserved",
+      "passed": true
+    },
+    {
+      "id": "v0_reproduces_main_evidence_model",
+      "passed": true,
+      "v0_p": 0.81997,
+      "main_evidence_p": 0.81997
+    },
+    {
+      "id": "main_forecast_sha256_unchanged",
+      "passed": true,
+      "expected": "7263a81a0580a353a952cbc7f634082fefbff3e9959d81902a49da242ce62d3f",
+      "before": "7263a81a0580a353a952cbc7f634082fefbff3e9959d81902a49da242ce62d3f",
+      "after": "7263a81a0580a353a952cbc7f634082fefbff3e9959d81902a49da242ce62d3f"
+    }
+  ]
+}

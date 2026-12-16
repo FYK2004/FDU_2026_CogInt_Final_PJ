@@ -9,7 +9,7 @@ import datetime as dt
 import json
 from pathlib import Path
 from polymarket_client import get_history_v2
-from project_config import ROOT, RAW, PROC, cutoff_utc
+from project_config import ROOT, RAW, PROC, cutoff_utc, market_deadline
 
 
 def main():
@@ -24,7 +24,19 @@ def main():
     folder = RAW / "backfill" / args.as_of.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     new_rows = []
+    skipped_expired = []
     for old in rows:
+        deadline = market_deadline(old)
+        if deadline < args.as_of:
+            skipped_expired.append(
+                {
+                    "slug": old["slug"],
+                    "deadline": deadline.isoformat(),
+                    "reason": "expired_before_information_day",
+                }
+            )
+            print(old["slug"], "skipped (expired)", deadline, flush=True)
+            continue
         row = dict(old)
         row["metadata_as_of"] = "2026-10-07"
         if old["closed"] == "True":
@@ -58,7 +70,8 @@ def main():
                 "endpoint": "https://data-api.polymarket.com/v2/prices-history",
                 "bucket_seconds": 3600, "price_kind": "historical price bucket, not bid/ask midpoint",
                 "request_start_epoch_seconds": start, "request_end_epoch_seconds": end,
-                "historical_liquidity_available": False}
+                "historical_liquidity_available": False,
+                "skipped_expired_strikes": skipped_expired}
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print("Saved", out)
 

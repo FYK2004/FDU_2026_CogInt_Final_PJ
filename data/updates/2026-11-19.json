@@ -56,7 +56,7 @@
   },
   "evaluation": {
     "forecast_as_of": "2026-10-14",
-    "forecast_snapshot_sha256": "7263a81a0580a353a952cbc7f63408fefbff3e9959d81902a49da242ce62d3f",
+    "forecast_snapshot_sha256": "7263a81a0580a353a952cbc7f634082fefbff3e9959d81902a49da242ce62d3f",
     "market_p": 0.715,
     "market_brier": 0.0812,
     "market_log_loss": 0.3355,

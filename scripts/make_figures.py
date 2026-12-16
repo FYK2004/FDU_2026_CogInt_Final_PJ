@@ -63,6 +63,16 @@ def load_json(name):
         return json.load(fh)
 
 
+def read_csv_path(path):
+    with open(path, encoding="utf-8-sig") as fh:
+        return list(csv.DictReader(fh))
+
+
+def load_json_path(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def save(fig, name):
     path = os.path.join(FIGS, name)
     fig.tight_layout()
@@ -276,6 +286,162 @@ def fig_sensitivity():
     save(fig, "fig6_sensitivity.png")
 
 
+# --- 图 7：10/14 基线与 11/10 回放的挂牌日 CDF ---------------------------
+def fig_replay_cdf():
+    replay_dir = os.path.join(ROOT, "data", "replay", "2026-11-10")
+    rows = read_csv_path(os.path.join(replay_dir, "cdf_curves.csv"))
+    fc = load_json_path(os.path.join(replay_dir, "forecast.json"))
+    outcome_path = os.path.join(ROOT, "data", "updates", "2026-11-19.json")
+    outcome = load_json_path(outcome_path)["outcome"]
+    actual = dt.date.fromisoformat(outcome["first_trade_date"])
+
+    dates = [dt.date.fromisoformat(r["date"]) for r in rows]
+    v0 = [float(r["V0_cdf"]) for r in rows]
+    v4 = [float(r["V4_cdf"]) for r in rows]
+    market = [float(r["market_cdf_pava_linear"]) for r in rows]
+
+    fig, ax = plt.subplots(figsize=(8.6, 4.0))
+    ax.plot(dates, v0, color=C_BASE, lw=1.9, ls="--", label="10/14 主预测 V0（证据模型）")
+    ax.plot(dates, v4, color=C_CAL, lw=2.6, label="11/10 离线回放 V4（完成信心）")
+    ax.plot(dates, market, color=C_MKT, lw=1.9, ls="-.", label="11/10 市场期限 CDF（PAVA）")
+    ax.axvline(actual, color="#2e7d32", lw=1.5, ls="-")
+    ax.axvline(TARGET, color=C_ACC, lw=1.5, ls=":")
+    ax.annotate(
+        f"实际挂牌\n{actual:%m/%d}",
+        (actual, 0.955),
+        xytext=(7, 0),
+        textcoords="offset points",
+        fontsize=8.2,
+        color="#2e7d32",
+        va="top",
+    )
+    ax.annotate(
+        "结算日\n12/15",
+        (TARGET, 0.955),
+        xytext=(6, 0),
+        textcoords="offset points",
+        fontsize=8.2,
+        color=C_ACC,
+        va="top",
+    )
+
+    by_date = {dt.date.fromisoformat(r["date"]): r for r in rows}
+    at_actual = by_date[actual]
+    summary = (
+        f"P(≤{actual:%m/%d})\n"
+        f"10/14 V0  {float(at_actual['V0_cdf']) * 100:.1f}%\n"
+        f"11/10 V4  {float(at_actual['V4_cdf']) * 100:.1f}%\n"
+        f"11/10 市场 {float(at_actual['market_cdf_pava_linear']) * 100:.1f}%"
+    )
+    ax.text(
+        0.02,
+        0.52,
+        summary,
+        transform=ax.transAxes,
+        fontsize=8.0,
+        color="#333333",
+        va="top",
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "white", "edgecolor": "#cccccc", "alpha": 0.9},
+    )
+    ax.set_xlim(dt.date(2026, 11, 10), dt.date(2026, 12, 18))
+    ax.set_ylim(0, 1.0)
+    ax.yaxis.set_major_formatter(pct)
+    ax.set_ylabel("累计挂牌概率 P(T≤d)")
+    ax.set_title("挂牌日前后的累计概率：10/14 主预测 vs 11/10 离线回放")
+    ax.legend(fontsize=8.2, loc="upper left", bbox_to_anchor=(0.0, 0.92))
+    ax.xaxis.set_major_locator(mdates.DayLocator(interval=4))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d"))
+    ax.tick_params(axis="x", labelsize=8.5)
+    ax.text(
+        0.0,
+        -0.23,
+        f"11/10 回放 V4：P(≤12/15)={fc['evidence_model']['p_by_target']:.2%}，"
+        f"P(≤11/19)={fc['evidence_model']['p_by_2026_11_19']:.2%}，"
+        f"P(11/19 或 11/20)={fc['evidence_model']['p_on_2026_11_19_or_11_20']:.2%}；"
+        "回放仅用于事后解释，不替代 10/14 主预测。",
+        transform=ax.transAxes,
+        fontsize=7.6,
+        color="#555555",
+        va="top",
+    )
+    save(fig, "fig7_prediction_vs_actual.png")
+
+
+# --- 图 8：逐项证据的累计贡献 ----------------------------------------------
+def fig_replay_contribution():
+    replay_dir = os.path.join(ROOT, "data", "replay", "2026-11-10")
+    rows = read_csv_path(os.path.join(replay_dir, "contribution.csv"))
+    labels = [
+        r["step"].replace("→", "→\n") + "\n" + short
+        for r, short in zip(
+            rows,
+            ["公开 S-1", "启动路演", "定价区间/目标日", "完成信心"],
+        )
+    ]
+    d_target = [float(r["delta_p_by_2026_12_15_pp"]) for r in rows]
+    d_by_actual = [float(r["delta_p_by_2026_11_19_pp"]) for r in rows]
+    d_on_actual = [float(r["delta_p_on_2026_11_19_pp"]) for r in rows]
+    medians_after = [r["median_after"][5:].replace("-", "/") for r in rows]
+
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.15))
+    xs = np.arange(len(rows))
+    w = 0.62
+    colors = ["#8c9aa7", C_MKT, C_ACC, C_CAL]
+
+    ax = axes[0]
+    ax.bar(xs, d_target, w, color=colors)
+    for x, value in zip(xs, d_target):
+        ax.annotate(
+            f"{value:+.2f}pp" if value else "0.00pp",
+            (x, value),
+            xytext=(0, 3),
+            textcoords="offset points",
+            ha="center",
+            fontsize=8.0,
+            color="#222222",
+        )
+    ax.set_ylim(0, max(d_target) * 1.32)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(labels, fontsize=7.8)
+    ax.set_ylabel("P(≤2026-12-15) 的概率增量（百分点）")
+    ax.set_title("A. 目标截止日前完成的概率增量", fontsize=10.8)
+    ax.grid(axis="x", visible=False)
+
+    ax = axes[1]
+    w2 = 0.34
+    ax.bar(xs - w2 / 2, d_by_actual, w2, color=C_CAL, label="ΔP(≤11/19)")
+    ax.bar(xs + w2 / 2, d_on_actual, w2, color=C_ACC, label="ΔP(11/19 单日)")
+    for x, a, b in zip(xs, d_by_actual, d_on_actual):
+        ax.annotate(f"{a:+.2f}", (x - w2 / 2, a), xytext=(0, 2), textcoords="offset points",
+                    ha="center", fontsize=7.2, color="#333333")
+        ax.annotate(f"{b:+.2f}", (x + w2 / 2, b), xytext=(0, 2), textcoords="offset points",
+                    ha="center", fontsize=7.2, color="#333333")
+    ax.set_ylim(0, max(d_by_actual) * 1.32)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(
+        [f"{r['step']}\n{short}\n中位 {median}" for r, short, median in zip(rows, ["S-1", "路演", "目标日", "信心"], medians_after)],
+        fontsize=7.3,
+    )
+    ax.set_ylabel("截至 11/19 的概率增量（百分点）")
+    ax.set_title("B. 挂牌时点前移与概率质量集中", fontsize=10.8)
+    ax.legend(fontsize=7.8, loc="upper left")
+    ax.grid(axis="x", visible=False)
+
+    fig.suptitle("新增证据的累计顺序贡献：V3 几乎不抬高 12/15 概率，却把质量集中到 11/19–11/20", fontsize=11.4)
+    fig.text(
+        0.01,
+        0.012,
+        "注：这是固定顺序消融分解，不是 Shapley 值或因果效应；V4 无新增独立事件，只更新完成信心参数。",
+        fontsize=7.5,
+        color="#555555",
+    )
+    fig.tight_layout(rect=(0, 0.055, 1, 0.94))
+    path = os.path.join(FIGS, "fig8_evidence_contribution.png")
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+    print(f"wrote {path}")
+
+
 def main() -> None:
     fig_term_structure()
     fig_history()
@@ -283,6 +449,8 @@ def main() -> None:
     fig_buckets()
     fig_mc()
     fig_sensitivity()
+    fig_replay_cdf()
+    fig_replay_contribution()
 
 
 if __name__ == "__main__":

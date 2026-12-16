@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-10",
+  "information_day_timezone": "America/New_York",
+  "cutoff_utc_exclusive": "2026-11-11T05:00:00+00:00",
+  "collection_note": "Google News RSS 对 Anthropic IPO 的检索结果；仅使用 published_date 不晚于 2026-11-10 的报道，未打开媒体全文。",
+  "verification_note": "仅核对 Google News RSS 的标题与日期，未打开全文；RSS 的 pubDate 是日期占位，故 published_utc 记为 null，不伪造精确发布时间。",
+  "sources": [
+    {
+      "id": "npr_s1_filing_20261026",
+      "publisher": "NPR",
+      "title": "AI giant Anthropic files for an IPO that could break records - NPR",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZWRLbnU1SW5mV0hFN0luc05jT3VYaU4yTEc2MVdvTGpZUnVkcXJsTElPZUNWNEM0TDZBalFMYWhEeHVNY2hUYjB2cUhBYUEtV3BCT1JLQjF0ZnBmNkJkY3FGamZBdlJmS2hVV21neFJHblpROHZYTVN2OFU3LTZ5Zy14ZGdQMjcz?oc=5",
+      "published_date": "2026-10-26",
+      "published_utc": null,
+      "first_included_in": "V1",
+      "evidence_group": "public_s1_filing",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-10-26），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "报道标题确认 Anthropic 已公开递交 IPO 文件（S-1）。"
+      ]
+    },
+    {
+      "id": "axios_s1_filing_20261026",
+      "publisher": "Axios",
+      "title": "Anthropic files for its IPO - Axios",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15b1Qtc2pkZW1HeW53R2RQdzVlX0VETm9aMWZ3cWVJbHFHZWQzeVNBSXZaREp6VTI0T28yTlJCdUVYQmdJckNwVGhNbzYtRjIyQUcyTTA4STZ2dw?oc=5",
+      "published_date": "2026-10-26",
+      "published_utc": null,
+      "first_included_in": "V1",
+      "evidence_group": "public_s1_filing",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-10-26），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "报道标题确认 Anthropic 已公开递交 IPO 文件（S-1）。"
+      ]
+    },
+    {
+      "id": "pbs_s1_filing_20261026",
+      "publisher": "PBS",
+      "title": "Anthropic files for potentially the biggest IPO ever as CEO warns of AI's existential risk to humanity - PBS",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZVJ3UjVBc3k5bGw5NW91U01kWGFyd05kT1BRb3hIODdqLTRUdExySGhIQWdUdkxfU2Zmc0V1cVF4LWNFVjRqTU03VVM3cmozcTkxTXozX0ZuUWcxRlNIc3lVNW1tWDJTcnVLTXl5aDNyangxYmZFSGtIemFIbUg1Q2h2UmZfOGtISkxPM2hwc2lPek93cXhiTjlMZFk4S2F1Z0U3MVhqZkJFUDA5MkJkNVhUdWswbHJCWUE2MHktNlRMSUpIbFVtR1lIbUZ5LUFHQVE4?oc=5",
+      "published_date": "2026-10-26",
+      "published_utc": null,
+      "first_included_in": "V1",
+      "evidence_group": "public_s1_filing",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-10-26），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "报道标题确认 Anthropic 已公开递交 IPO 文件（S-1）。"
+      ]
+    },
+    {
+      "id": "yahoo_timing_20261027",
+      "publisher": "Yahoo Finance",
+      "title": "When is the Anthropic IPO? SEC rules and SpaceX’s sprint point to Nov. 16-18 - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSGQ4Rm1yZ0pQcW9mTUZackRRYUpfNlhTOGNfYlJNY3VPZmw1ck9nYUJYbVdYank2UjV1UExtNGV4U2RkdWx1TDNKMmxDempKWktCYzdnM2tWUTNYbXVCWElERnJTeWtQRTZRdUFRZXo0V1ZpejA1em1uaW5FLVJMZmpCckpLWjBjb2lEYzRBVkxIRjNIc1RZa1MxN0NhRmtMY002eDJtekZuOGNRWEFxRzJNc1lJTjNQU0xDTkdVdUhEWjRDaFdHQW9B?oc=5",
+      "published_date": "2026-10-27",
+      "published_utc": null,
+      "first_included_in": "V2",
+      "evidence_group": "roadshow_momentum",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-10-27），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "媒体基于 SEC 规则与同类案例推测 11 月 16–18 日附近可能挂牌；这是时间情景，不是公司承诺。"
+      ]
+    },
+    {
+      "id": "wsj_push_ahead_20261109",
+      "publisher": "WSJ",
+      "title": "Anthropic Prepares to Push Ahead With IPO Despite Market Jitters - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRlNNX2c5SGV4WXdpZ2Utb2NzU0NhVlpUM3MwWEZ3bFdyVHZ5cDZGbnJSWVpEelJrZ0tCQTZrNjUyRTFaLW1JeGxucWtvcEJwOXUyQkwzUkpPQUNEYTFobG9qc3oyTVhHb1VCeDRPck1xU2lla1NtMlY5VkExdmJobDJ6U01LbHgzYjZFTmFHYzFCVjRfM1VxRVJIeE40d3REMXlqT01qQnh5TEg1?oc=5",
+      "published_date": "2026-11-09",
+      "published_utc": null,
+      "first_included_in": "V2",
+      "evidence_group": "roadshow_momentum",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-11-09），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "报道标题称 Anthropic 准备在市场波动中继续推进 IPO，属于进度信号而非完成保证。"
+      ]
+    },
+    {
+      "id": "anthropic_roadshow_20261110",
+      "publisher": "Anthropic",
+      "title": "Anthropic launches roadshow for proposed initial public offering - Anthropic",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE51YVF6eThycm5nblZRV2ZpeDRhWUtVRi03bmxZMGNuX0pJMzUzRDFWSHh5clR6VVN1R3ZzaTNFWHNvYjRwUTNCUERQbFQ3WmFyMkxVcGpFTUpjQQ?oc=5",
+      "published_date": "2026-11-10",
+      "published_utc": null,
+      "first_included_in": "V2",
+      "evidence_group": "roadshow_momentum",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-11-10），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "Anthropic 官方发布标题确认正式启动拟议 IPO 的路演。"
+      ]
+    },
+    {
+      "id": "cnbc_price_range_20261110",
+      "publisher": "CNBC",
+      "title": "Anthropic sets IPO price range of $70 to $78, looks to start trading Nov. 19, sources say - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRndodzlpaTVnaEdjdDBCMHNyQlVjclVGb0tXV0xEdkU4YUIxbE83eTdHUFpRN1VYQ3UybWRYckJ4Q0s5UlhZSHRILXgzN0g4MHRveHVrbUlfZnhvcV85dWs3WjI0Y1VPeXBaakY1RTlJazBsZ2NPeFBEcGVLcHRtNXl3UzZ3ZzRDN1JEcUV4dWRMN0NhY1HSAZsBQVVfeXFMTkJzemsxZUVncWxxcVJhNnc2VE5PVklGeEF3a3hmbmJlY25Ed2JxTE1kcDVwLVJzRkFxUHJVbHVHeWUxb0ZxUlZoZlNobkQyT1Z3QU9uX09QdmRyMUFMaVJ2bUJSTTczeFFER1RrelFLYTJfdG5iWDk3Um9QYTI1Q0hteEUyNnlPUENETHNxeU81VDM0Mm85NUs1ODg?oc=5",
+      "published_date": "2026-11-10",
+      "published_utc": null,
+      "first_included_in": "V3",
+      "evidence_group": "price_range_and_target_listing_date",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-11-10），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "据消息人士，定价区间为每股 70–78 美元，并寻求于 11 月 19 日开始交易。"
+      ]
+    },
+    {
+      "id": "wsj_valuation_20261110",
+      "publisher": "WSJ",
+      "title": "Anthropic to Seek $1.3 Trillion Valuation in IPO - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWWWhzNWttUWJZVjlpX2xCcnhyRVhRVGNBVnlXWGZBWnNVbE55bm1SQVVfR2xuekhqbVJCZkVmRlZFS0xZMmZvdXVkVF9pX0g4V3cwSzZDV1hEMHBVazNRSVlPejM0ZXpWeERaWVpyZ0lDdHF3aGc?oc=5",
+      "published_date": "2026-11-10",
+      "published_utc": null,
+      "first_included_in": "V3",
+      "evidence_group": "price_range_and_target_listing_date",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-11-10），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "报道标题显示公司寻求约 1.3 万亿美元估值。"
+      ]
+    },
+    {
+      "id": "nyt_valuation_20261110",
+      "publisher": "The New York Times",
+      "title": "Anthropic Targets Valuation of Up to $1.4 Trillion for Blockbuster I.P.O. - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaWplYjFtNjRwemt5Y0dEYV9Wem5ET3FLYXpQOFo0MWttT0hPOW5HN3BRM3hYZWU0YUYwdUJIemhKR0Q4aGw4dWxGbWZ6QlZZcHM3Sm5kMkZsaVVaOE1jOVJueHFSMERPS3lPZHptelZseENfMk0zeGlPUGtZODJEaUZuUmVYbXNucG1xVW1HZw?oc=5",
+      "published_date": "2026-11-10",
+      "published_utc": null,
+      "first_included_in": "V3",
+      "evidence_group": "price_range_and_target_listing_date",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-11-10），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "报道标题显示公司目标估值最高约 1.4 万亿美元。"
+      ]
+    },
+    {
+      "id": "yahoo_debut_window_20261110",
+      "publisher": "Yahoo Finance",
+      "title": "Anthropic seeks $1.4 trillion valuation in highly anticipated IPO, reportedly aiming for Nov. 19 or Nov. 20 debut - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNFd6MGdLa3YwRWRsck0xaEFGNHNwYm9nSW1idFZSeWVLVzczSG5mYy1hazd3bUppeW9NNlhTM3p0Si0xZWxYd0R0QU9ReXZONmVPMHNtMTYwRG43N3FfWEJjMXltM2pGZXRJWGxiNXV5WXVndXlOQ3E4VTBTQ3gwdzhJc1l6VTh2ODJKNFMtOXRzMWJDYS05TGl0UzR2bXBkc2xB?oc=5",
+      "published_date": "2026-11-10",
+      "published_utc": null,
+      "first_included_in": "V3",
+      "evidence_group": "price_range_and_target_listing_date",
+      "used_for_forecast": true,
+      "verification": "仅核对 Google News RSS 的标题与日期（2026-11-10），未打开全文；RSS 的 pubDate 为日期占位，故不记录精确发布时间。",
+      "facts": [
+        "据媒体报道，公司目标估值为 1.4 万亿美元，并瞄准 11 月 19 日或 20 日挂牌。"
+      ]
+    }
+  ],
+  "exclusions": [
+    "2026-11-10 美东日终之后发生的定价、超额认购、首日交易和首日表现均未进入回放信息集。",
+    "媒体目标日期不是公司完成保证；回放模型保留失败与延期分支。",
+    "本文件不记录挂牌结果；结果事实与主预测评分另存于独立结果记录中。"
+  ]
+}

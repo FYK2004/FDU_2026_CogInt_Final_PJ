@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-10",
+  "information_cutoff_utc_exclusive": "2026-11-11T05:00:00+00:00",
+  "generated_utc": "2026-12-16T15:29:18+00:00",
+  "target_question": "Anthropic是否在2026-12-15美东时间23:59前挂牌并开放交易？",
+  "target_date": "2026-12-15",
+  "status": "retrospective_offline_replay_not_live_forecast",
+  "provenance": {
+    "seed": 20261007,
+    "paths": 400000,
+    "snapshot_sha256": "ffcb40cc07d84d7e22a187124ac584c4e9327dd5978c412d83c9467072cb2492",
+    "manifest_sha256": "8d42f69cfcdd9d73d2d892510601092110fb863b4da348d91524d388136bfae3",
+    "sources_sha256": "28d0d33144029664f8f6ba5a42d14f2ba90274570892030ad435633208bbfe50",
+    "main_forecast_path": "data/processed/forecast.json",
+    "main_forecast_sha256": "7263a81a0580a353a952cbc7f634082fefbff3e9959d81902a49da242ce62d3f",
+    "main_forecast_untouched": true,
+    "outcome_record_read": false
+  },
+  "market": {
+    "polymarket_event": "anthropic-ipo-by / december-15-2026",
+    "raw_yes_price": 0.976,
+    "yes_price_pava": 0.97575,
+    "quote_utc": "2026-11-11T04:00:00+00:00",
+    "quote_source": "data_api_v2_hourly_history",
+    "historical_liquidity_available": false,
+    "implied_linear_quantiles": {
+      "p25": "2026-11-19",
+      "p50": "2026-11-23",
+      "p75": "2026-11-27"
+    },
+    "term_structure_csv": "data/replay/2026-11-10/market_term_structure.csv"
+  },
+  "evidence_model": {
+    "version": "V4",
+    "p_by_target": 0.9503575,
+    "params": {
+      "investor_day": "2026-11-10",
+      "thanksgiving": "2026-11-26",
+      "gap": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "roadshow": [
+        7.0,
+        8.0,
+        10.0
+      ],
+      "listing_lag": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "slip_share": 0.1,
+      "slip": [
+        3.0,
+        7.0,
+        14.0
+      ],
+      "stall_prob": 0.05,
+      "horizon": "2027-06-30",
+      "label": "V4_completion_confidence"
+    },
+    "monte_carlo_standard_error": 0.0003434316605736505,
+    "p_by_2026_11_19": 0.327345,
+    "p_on_2026_11_19": 0.28752,
+    "p_on_2026_11_19_or_11_20": 0.62592,
+    "conditional_quantiles": {
+      "p25": "2026-11-19",
+      "p50": "2026-11-20",
+      "p75": "2026-11-23"
+    },
+    "note": "V4 是判前证据驱动的结构化情景；非历史 IPO 拟合，也没有读取挂牌结果。"
+  },
+  "final": {
+    "method": "heuristic_logodds_pool_same_as_main_forecast",
+    "model_weight": 0.35,
+    "evidence_p_v4": 0.9503575,
+    "market_p_pava": 0.97575,
+    "p_final": 0.9687749047013577,
+    "edge_vs_market_pp": -0.6975095298642264,
+    "call": "Yes",
+    "independence_assumed": false
+  },
+  "sources_path": "data/replay/2026-11-10/sources.json",
+  "sources_count": 10,
+  "variants_path": "data/replay/2026-11-10/replay_variants.json",
+  "limitations": [
+    "这是事后进行的离线回放；虽然只使用 11/10 判前证据，但不是当时实时发布的预测。",
+    "媒体目标日期、定价区间与报道不等于挂牌完成；模型保留失败和延期分支。",
+    "新增参数是研究者对证据的结构化编码，没有用历史 IPO 样本估计似然比。",
+    "未为命中实际挂牌日反向调参；单一事件也不能验证概率校准性。"
+  ]
+}

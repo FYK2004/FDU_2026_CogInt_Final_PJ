@@ -1,0 +1,5 @@
+deadline,slug,end_date,as_of,quote_utc,quote_source,raw_yes_price,yes_price,monotonic_adjustment_pp,implied_prob_pct,closed
+"November 15, 2026",november-15-2026,2026-11-15,2026-11-10,2026-11-11T04:00:00+00:00,data_api_v2_hourly_history,0.0015,0.0015,0.0,0.15,False
+"November 30, 2026",november-30-2026,2026-11-30,2026-11-10,2026-11-11T04:00:00+00:00,data_api_v2_hourly_history,0.9745,0.9745,0.0,97.45,False
+"December 15, 2026",december-15-2026,2026-12-15,2026-11-10,2026-11-11T04:00:00+00:00,data_api_v2_hourly_history,0.976,0.97575,-0.025,97.58,False
+"December 31, 2026",december-31-2026,2026-12-31,2026-11-10,2026-11-11T04:00:00+00:00,data_api_v2_hourly_history,0.9755,0.97575,0.025,97.58,False
